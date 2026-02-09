@@ -1,5 +1,9 @@
 package com.demo.demokeycloak.controller;
 
+import com.demo.demokeycloak.util.ResponseData;
+import com.demo.demokeycloak.util.ResponseUtils;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
@@ -14,17 +18,16 @@ import java.util.Map;
 public class ApiController {
 
     @GetMapping("/me")
-    public Map<String, Object> me(@AuthenticationPrincipal Jwt jwt) {
-        return Map.of(
+    public ResponseEntity<ResponseData<Map<String, Object>>> me(@AuthenticationPrincipal Jwt jwt) {
+        return ResponseUtils.success(Map.of(
                 "sub", jwt.getSubject(),
                 "username", jwt.getClaim("preferred_username"),
                 "email", jwt.getClaim("email"),
-                "roles", jwt.getClaim("realm_access")
-        );
+                "roles", jwt.getClaim("realm_access")), HttpStatus.OK.value());
     }
 
     @GetMapping("/role")
-    public Object me(Authentication authentication) {
-        return authentication.getAuthorities();
+    public ResponseEntity<ResponseData<Object>> me(Authentication authentication) {
+        return ResponseUtils.success(authentication.getAuthorities(), HttpStatus.OK.value());
     }
 }

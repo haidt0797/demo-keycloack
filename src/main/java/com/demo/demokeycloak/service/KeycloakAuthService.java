@@ -1,5 +1,8 @@
 package com.demo.demokeycloak.service;
 
+import com.demo.demokeycloak.dto.LoginResponse;
+import com.demo.demokeycloak.util.JsonUtil;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.*;
 import org.springframework.stereotype.Service;
@@ -8,6 +11,7 @@ import org.springframework.util.MultiValueMap;
 import org.springframework.web.client.RestTemplate;
 
 @Service
+@Slf4j
 public class KeycloakAuthService {
 
     @Value("${keycloak.token-uri}")
@@ -21,7 +25,7 @@ public class KeycloakAuthService {
 
     private final RestTemplate restTemplate = new RestTemplate();
 
-    public String login(String username, String password) {
+    public LoginResponse login(String username, String password) {
 
         MultiValueMap<String, String> form = new LinkedMultiValueMap<>();
         form.add("grant_type", "password");
@@ -41,7 +45,12 @@ public class KeycloakAuthService {
                 request,
                 String.class
         );
-
-        return response.getBody();
+        try {
+            var json = response.getBody();
+            return JsonUtil.fromJson(json, LoginResponse.class);
+        } catch (Exception e) {
+            log.error("LOGIN ERROR {}", e.getMessage());
+            throw new RuntimeException(e);
+        }
     }
 }

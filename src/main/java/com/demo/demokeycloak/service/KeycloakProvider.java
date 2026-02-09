@@ -13,7 +13,7 @@ public class KeycloakProvider {
                 .grantType(OAuth2Constants.PASSWORD)
                 .clientId("admin-cli")
                 .username("admin")
-                .password("admin")
+                .password("admin123")
                 .build();
     }
 }

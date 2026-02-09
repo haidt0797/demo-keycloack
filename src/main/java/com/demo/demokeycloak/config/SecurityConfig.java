@@ -26,6 +26,7 @@ public class SecurityConfig {
                 .securityMatcher("/auth/**")
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(auth -> auth
+                        .requestMatchers("/auth/**").permitAll()
                         .requestMatchers("/admin/**").hasRole("ADMIN")
                         .requestMatchers("/ops/**").hasAnyRole("OPS", "ADMIN")
                         .requestMatchers("/user/**").hasRole("USER")

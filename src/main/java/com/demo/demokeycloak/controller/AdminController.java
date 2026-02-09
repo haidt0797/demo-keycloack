@@ -3,6 +3,8 @@ package com.demo.demokeycloak.controller;
 import com.demo.demokeycloak.dto.CreateUserRequest;
 import com.demo.demokeycloak.service.KeycloakAuthService;
 import com.demo.demokeycloak.service.KeycloakUserService;
+import com.demo.demokeycloak.util.ResponseData;
+import com.demo.demokeycloak.util.ResponseUtils;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -20,9 +22,9 @@ public class AdminController {
     }
 
     @PostMapping("/users")
-    public ResponseEntity<?> createUser(@RequestBody CreateUserRequest req) {
+    public ResponseEntity<ResponseData<Object>> createUser(@RequestBody CreateUserRequest req) {
         userService.createUser(req);
-        return ResponseEntity.ok("User created");
+        return ResponseUtils.success();
     }
 
 }

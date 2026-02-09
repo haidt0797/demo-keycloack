@@ -39,7 +39,7 @@ public class KeycloakUserService {
         // 3️⃣ Set password
         CredentialRepresentation password = new CredentialRepresentation();
         password.setType(CredentialRepresentation.PASSWORD);
-        password.setValue("123456");
+        password.setValue(request.getPassword());
         password.setTemporary(false);
 
         users.get(userId).resetPassword(password);

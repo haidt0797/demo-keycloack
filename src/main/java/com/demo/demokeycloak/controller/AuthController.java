@@ -2,6 +2,10 @@ package com.demo.demokeycloak.controller;
 
 import com.demo.demokeycloak.dto.LoginRequest;
 import com.demo.demokeycloak.service.KeycloakAuthService;
+import com.demo.demokeycloak.util.ResponseData;
+import com.demo.demokeycloak.util.ResponseUtils;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -15,10 +19,7 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public String login(@RequestBody LoginRequest request) {
-        return authService.login(
-                request.getUsername(),
-                request.getPassword()
-        );
+    public ResponseEntity<ResponseData<Object>> login(@RequestBody LoginRequest request) {
+       return ResponseUtils.success(authService.login(request.getUsername(), request.getPassword()), HttpStatus.OK.value());
     }
 }
